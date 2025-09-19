@@ -1,0 +1,35 @@
+Interactive Labeling Tool
+Core Objective
+To visually demonstrate the immediate efficiency gains of "inference-time adaptation" over a standard auto-labeling model.
+UI Layout
+A clean, simple interface divided into two vertical panels for direct comparison.
+Left Panel: Titled "Standard Auto-Labeler."
+Right Panel: Titled "Your Adaptive Labeler."
+Image Queue: A strip of thumbnail images is visible at the bottom or side, showing the upcoming data points.
+Demo Flow
+Step 1: Establish the Baseline
+Action: The first image from the queue (e.g., a street scene with an electric scooter) is displayed in both panels.
+Visual Result:
+Both panels process the image and display the same incorrect label: "Motorcycle". This shows both models start with identical knowledge.
+Step 2: The On-the-Fly Correction
+Action: In the right panel ("Your Adaptive Labeler"), an interactive element (e.g., a text input box) appears next to the incorrect label. The user types the correct label: "Scooter" and hits enter.
+Visual Result:
+The label in the right panel instantly updates to "Scooter".
+A small, brief confirmation graphic appears, such as ✅ Correction Learned. There is no loading spinner or progress bar.
+Step 3: Demonstrate Instantaneous Learning
+Action: The demo automatically advances to the next image in the queue, which shows a different electric scooter from a new angle.
+Visual Result:
+Left Panel: Again incorrectly labels the object as "Motorcycle". A large red "❌" icon appears next to this label.
+Right Panel: Correctly identifies and labels the object as "Scooter". A large green "✅" icon appears next to this label.
+Step 4: Reinforce the Value
+Action: The demo automatically cycles through the next 2-3 images in the queue, each containing a different scooter in a new context.
+Visual Result:
+The left panel consistently fails, accumulating red "❌" icons.
+The right panel consistently succeeds, accumulating green "✅" icons. The visual contrast between the two panels becomes stark.
+Step 5: The Business Impact Dashboard
+Action: After the final image is processed, the screen transitions to a summary dashboard.
+Visual Result: A clean, graphical display of key business metrics:
+Feedback Loop: A visual timeline comparison showing "Days / Weeks" shrinking to "Seconds."
+Efficiency: A metric like "95% Reduction in Redundant Manual Corrections" displayed prominently.
+Accuracy: A simple graph showing the "Adaptive Model's" accuracy on the "scooter" class jumping from 0% to 100% after the first correction, while the "Standard Model" remains at 0%.
+Cost: An icon of a GPU with a slash through it, labeled "Zero Retraining Cost."
