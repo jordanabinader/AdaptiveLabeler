@@ -165,7 +165,7 @@ export default function BusinessImpact({ 'data-testid': dataTestId }: { 'data-te
             </div>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-muted-foreground">Avala Adaptive Intelligence</span>
+            <span className="text-sm font-medium text-muted-foreground">Adaptive Intelligence</span>
             <div className="flex items-center space-x-2">
               <div className="w-64 bg-gray-200 rounded-full h-3">
                 <motion.div

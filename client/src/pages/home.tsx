@@ -317,7 +317,7 @@ export default function Home() {
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                 <Brain className="text-primary-foreground text-sm" />
               </div>
-              <h1 className="text-2xl font-semibold text-foreground">Avala Enterprise AI Demo</h1>
+              <h1 className="text-2xl font-semibold text-foreground">Enterprise AI Demo</h1>
             </div>
             <div className="flex items-center space-x-2 text-sm text-muted-foreground">
               <PlayCircle className="w-4 h-4" />
@@ -373,7 +373,7 @@ export default function Home() {
           />
           
           <DemoPanel
-            title="Avala Adaptive Intelligence"
+            title="Adaptive Intelligence"
             icon={<Brain className="mr-3 text-primary" />}
             image={demoImages[demoState.currentImageIndex]}
             label={demoState.adaptiveLabel}
