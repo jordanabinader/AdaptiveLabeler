@@ -10,27 +10,27 @@ import type { DemoImage, DemoState } from '@/types/demo';
 const demoImages: DemoImage[] = [
   {
     id: 1,
-    url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600',
-    alt: 'Electric scooter on street',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=120&h=80'
+    url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&h=700&q=90',
+    alt: 'Premium electric scooter on modern urban street',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=100&q=90'
   },
   {
     id: 2,
-    url: 'https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600',
-    alt: 'Electric scooter parked',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=120&h=80'
+    url: 'https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&h=700&q=90',
+    alt: 'Electric mobility scooter at charging station',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=100&q=90'
   },
   {
     id: 3,
-    url: 'https://images.unsplash.com/photo-1544191696-15693072e669?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600',
-    alt: 'Electric scooter in city',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1544191696-15693072e669?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=120&h=80'
+    url: 'https://images.unsplash.com/photo-1544191696-15693072e669?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&h=700&q=90',
+    alt: 'Smart electric scooter in metropolitan environment',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1544191696-15693072e669?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=100&q=90'
   },
   {
     id: 4,
-    url: 'https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600',
-    alt: 'Multiple electric scooters',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=120&h=80'
+    url: 'https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1000&h=700&q=90',
+    alt: 'Fleet of enterprise e-scooters for shared mobility',
+    thumbnailUrl: 'https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=150&h=100&q=90'
   }
 ];
 
@@ -39,14 +39,19 @@ export default function Home() {
     currentImageIndex: 0,
     isRunning: false,
     hasLearned: false,
-    currentStep: 'Ready',
+    currentStep: 'Ready for Enterprise Demo',
     standardLabel: 'Motorcycle',
     adaptiveLabel: 'Motorcycle',
     standardResult: null,
     adaptiveResult: null,
+    standardConfidence: 73,
+    adaptiveConfidence: 73,
+    learningProgress: 0,
     showCorrection: false,
     showLearningConfirmation: false,
-    showBusinessImpact: false
+    showBusinessImpact: false,
+    correctedImages: 0,
+    totalProcessingTime: 0
   });
 
   const startDemo = useCallback(() => {
@@ -57,30 +62,45 @@ export default function Home() {
       isRunning: true,
       currentImageIndex: 0,
       hasLearned: false,
-      currentStep: '1 - Initial Classification',
+      currentStep: '1 - Initializing Enterprise AI Models',
       standardResult: null,
       adaptiveResult: null,
+      standardConfidence: 0,
+      adaptiveConfidence: 0,
+      learningProgress: 0,
       showCorrection: false,
       showLearningConfirmation: false,
-      showBusinessImpact: false
+      showBusinessImpact: false,
+      correctedImages: 0,
+      totalProcessingTime: 0
     }));
 
-    // Step 1: Show first image with incorrect labels
+    // Step 1: Processing with enterprise-grade AI
     setTimeout(() => {
       setDemoState(prev => ({
         ...prev,
-        standardLabel: 'Motorcycle',
-        adaptiveLabel: 'Motorcycle'
+        currentStep: '2 - Neural Networks Processing Image Data'
       }));
-
+      
       setTimeout(() => {
         setDemoState(prev => ({
           ...prev,
-          showCorrection: true,
-          currentStep: '2 - Ready for Correction'
+          standardLabel: 'Motorcycle',
+          adaptiveLabel: 'Motorcycle',
+          standardConfidence: 87,
+          adaptiveConfidence: 87,
+          currentStep: '3 - Initial Classification Complete'
         }));
-      }, 1500);
-    }, 1000);
+
+        setTimeout(() => {
+          setDemoState(prev => ({
+            ...prev,
+            showCorrection: true,
+            currentStep: '4 - Expert Correction Interface Active'
+          }));
+        }, 1200);
+      }, 800);
+    }, 600);
   }, [demoState.isRunning]);
 
   const resetDemo = useCallback(() => {
@@ -88,14 +108,19 @@ export default function Home() {
       currentImageIndex: 0,
       isRunning: false,
       hasLearned: false,
-      currentStep: 'Ready',
+      currentStep: 'Ready for Enterprise Demo',
       standardLabel: 'Motorcycle',
       adaptiveLabel: 'Motorcycle',
       standardResult: null,
       adaptiveResult: null,
+      standardConfidence: 73,
+      adaptiveConfidence: 73,
+      learningProgress: 0,
       showCorrection: false,
       showLearningConfirmation: false,
-      showBusinessImpact: false
+      showBusinessImpact: false,
+      correctedImages: 0,
+      totalProcessingTime: 0
     });
   }, []);
 
@@ -103,21 +128,34 @@ export default function Home() {
     setDemoState(prev => ({
       ...prev,
       adaptiveLabel: correction,
+      adaptiveConfidence: 95,
       showCorrection: false,
       showLearningConfirmation: true,
       hasLearned: true,
-      currentStep: '3 - Learning Applied'
+      learningProgress: 25,
+      correctedImages: 1,
+      currentStep: '5 - Inference-Time Adaptation Activated'
     }));
 
+    // Show impressive learning confirmation
     setTimeout(() => {
       setDemoState(prev => ({
         ...prev,
-        showLearningConfirmation: false,
-        currentStep: '4 - Testing Learning'
+        learningProgress: 100,
+        adaptiveConfidence: 98,
+        currentStep: '6 - Neural Pathways Optimized in Real-Time'
       }));
       
-      proceedToNextImages();
-    }, 2000);
+      setTimeout(() => {
+        setDemoState(prev => ({
+          ...prev,
+          showLearningConfirmation: false,
+          currentStep: '7 - Testing Enhanced Model Performance'
+        }));
+        
+        proceedToNextImages();
+      }, 1500);
+    }, 1800);
   }, []);
 
   const proceedToNextImages = useCallback(() => {
@@ -126,15 +164,17 @@ export default function Home() {
         setDemoState(prev => ({
           ...prev,
           showBusinessImpact: true,
-          currentStep: '5 - Business Impact'
+          currentStep: '8 - Enterprise ROI Analysis',
+          totalProcessingTime: 0.12
         }));
         
         setTimeout(() => {
           setDemoState(prev => ({
             ...prev,
-            isRunning: false
+            isRunning: false,
+            currentStep: 'Demo Complete - System Ready for Production'
           }));
-        }, 3000);
+        }, 4000);
         return;
       }
 
@@ -146,18 +186,24 @@ export default function Home() {
       }));
 
       setTimeout(() => {
+        // Standard model gets progressively worse confidence
+        const standardConf = Math.max(45, 87 - (index * 12));
+        
         setDemoState(prev => ({
           ...prev,
           standardLabel: 'Motorcycle',
           standardResult: 'incorrect',
-          adaptiveLabel: prev.hasLearned ? 'Scooter' : 'Motorcycle',
-          adaptiveResult: prev.hasLearned ? 'correct' : 'incorrect'
+          standardConfidence: standardConf,
+          adaptiveLabel: prev.hasLearned ? 'Electric Scooter' : 'Motorcycle',
+          adaptiveResult: prev.hasLearned ? 'correct' : 'incorrect',
+          adaptiveConfidence: prev.hasLearned ? Math.min(99, 96 + (index * 1)) : standardConf,
+          totalProcessingTime: prev.totalProcessingTime + 0.03
         }));
 
         setTimeout(() => {
           processNextImage(index + 1);
-        }, 2000);
-      }, 1000);
+        }, 2500);
+      }, 800);
     };
 
     processNextImage(1);
@@ -173,11 +219,11 @@ export default function Home() {
               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                 <Brain className="text-primary-foreground text-sm" />
               </div>
-              <h1 className="text-2xl font-semibold text-foreground">Interactive Labeling Tool</h1>
+              <h1 className="text-2xl font-semibold text-foreground">Avala Enterprise AI Demo</h1>
             </div>
             <div className="flex items-center space-x-2 text-sm text-muted-foreground">
               <PlayCircle className="w-4 h-4" />
-              <span>Demo Mode</span>
+              <span>CEO Executive Demo</span>
             </div>
           </div>
         </div>
@@ -215,12 +261,12 @@ export default function Home() {
         {/* Comparison Panels */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           <DemoPanel
-            title="Standard Auto-Labeler"
+            title="Traditional MLOps Pipeline"
             icon={<Bot className="mr-3 text-muted-foreground" />}
             image={demoImages[demoState.currentImageIndex]}
             label={demoState.standardLabel}
             result={demoState.standardResult}
-            confidence={87}
+            confidence={demoState.standardConfidence}
             isAdaptive={false}
             showCorrection={false}
             showLearningConfirmation={false}
@@ -229,15 +275,16 @@ export default function Home() {
           />
           
           <DemoPanel
-            title="Your Adaptive Labeler"
+            title="Avala Adaptive Intelligence"
             icon={<Brain className="mr-3 text-primary" />}
             image={demoImages[demoState.currentImageIndex]}
             label={demoState.adaptiveLabel}
             result={demoState.adaptiveResult}
-            confidence={87}
+            confidence={demoState.adaptiveConfidence}
             isAdaptive={true}
             showCorrection={demoState.showCorrection}
             showLearningConfirmation={demoState.showLearningConfirmation}
+            learningProgress={demoState.learningProgress}
             onCorrection={handleCorrection}
             data-testid="panel-adaptive"
           />

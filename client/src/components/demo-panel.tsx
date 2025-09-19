@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Clock, Edit, Check, X } from 'lucide-react';
+import { Clock, Edit, Check, X, Brain, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { DemoImage } from '@/types/demo';
@@ -15,6 +15,7 @@ interface DemoPanelProps {
   isAdaptive: boolean;
   showCorrection: boolean;
   showLearningConfirmation: boolean;
+  learningProgress?: number;
   onCorrection: (correction: string) => void;
   'data-testid'?: string;
 }
@@ -29,6 +30,7 @@ export default function DemoPanel({
   isAdaptive,
   showCorrection,
   showLearningConfirmation,
+  learningProgress = 0,
   onCorrection,
   'data-testid': dataTestId
 }: DemoPanelProps) {
@@ -61,7 +63,18 @@ export default function DemoPanel({
           {title}
         </h2>
         <div className="flex items-center space-x-2">
-          {/* Status indicators will be added here */}
+          {isAdaptive && learningProgress > 0 && (
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              className="flex items-center space-x-2 bg-primary/10 rounded-full px-3 py-1"
+            >
+              <Brain className="w-4 h-4 text-primary" />
+              <span className="text-sm font-medium text-primary">
+                Learning: {learningProgress}%
+              </span>
+            </motion.div>
+          )}
         </div>
       </div>
       
@@ -139,9 +152,29 @@ export default function DemoPanel({
         </div>
         
         <div className="flex items-center justify-between text-sm">
-          <div className="flex items-center space-x-2 text-muted-foreground">
-            <Clock className="w-4 h-4" />
-            <span>Confidence: <span className="font-medium">{confidence}%</span></span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2 text-muted-foreground">
+              <TrendingUp className="w-4 h-4" />
+              <span>Confidence: 
+                <motion.span 
+                  key={confidence}
+                  initial={{ scale: 1.2, color: '#059669' }}
+                  animate={{ scale: 1, color: 'inherit' }}
+                  className="font-bold ml-1"
+                >
+                  {confidence}%
+                </motion.span>
+              </span>
+            </div>
+            {isAdaptive && confidence >= 95 && (
+              <motion.div
+                initial={{ opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium"
+              >
+                🚀 Enterprise Ready
+              </motion.div>
+            )}
           </div>
           
           {isAdaptive && showCorrection && !showCorrectionInput && (
