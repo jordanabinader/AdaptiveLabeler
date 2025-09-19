@@ -50,8 +50,8 @@ export default function Home() {
     adaptiveLabel: '',
     standardResult: null,
     adaptiveResult: null,
-    standardConfidence: 73,
-    adaptiveConfidence: 73,
+    standardConfidence: 0,
+    adaptiveConfidence: 0,
     learningProgress: 0,
     showCorrection: false,
     showLearningConfirmation: false,
@@ -68,12 +68,24 @@ export default function Home() {
         imageIndex,
         mode // Pass mode to distinguish standard (no context) vs adaptive (with context)
       });
+      
+      // Validate response is successful
+      if (!response.ok) {
+        throw new Error(`API returned ${response.status}: ${response.statusText}`);
+      }
+      
       // Parse the JSON response
       const data = await response.json();
+      
+      // Validate LLM response has required fields
+      if (!data.label || typeof data.confidence !== 'number') {
+        throw new Error(`Invalid LLM response: missing label or confidence. Got: ${JSON.stringify(data)}`);
+      }
+      
       return data as {label: string, confidence: number};
     } catch (error) {
       console.error('Classification error:', error);
-      return { label: 'Classification Error', confidence: 0 };
+      throw new Error(`LLM Classification Failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
     }
   };
 
@@ -139,12 +151,13 @@ export default function Home() {
           }, 1200);
         } catch (error) {
           console.error('Initial classification failed:', error);
-          // Show correction interface anyway if API fails
+          // If LLM fails, stop demo and throw error - no fallbacks allowed
           setDemoState(prev => ({
             ...prev,
-            showCorrection: true,
-            currentStep: '4 - Expert Correction Interface Active'
+            isRunning: false,
+            currentStep: 'LLM Classification Failed - Demo Stopped'
           }));
+          throw new Error(`Initial LLM Classification Failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
         }
       }, 800);
     }, 600);
@@ -160,8 +173,8 @@ export default function Home() {
       adaptiveLabel: '',
       standardResult: null,
       adaptiveResult: null,
-      standardConfidence: 73,
-      adaptiveConfidence: 73,
+      standardConfidence: 0,
+      adaptiveConfidence: 0,
       learningProgress: 0,
       showCorrection: false,
       showLearningConfirmation: false,
@@ -177,7 +190,7 @@ export default function Home() {
       const correctionResponse = await apiRequest('POST', '/api/apply-correction', {
         originalLabel: demoState.adaptiveLabel,
         correctedLabel: correction,
-        confidence: 98
+        confidence: demoState.adaptiveConfidence // Use actual LLM confidence, not hardcoded value
       });
       const correctionData = await correctionResponse.json();
       console.log('Correction applied:', correctionData.message);
@@ -185,7 +198,7 @@ export default function Home() {
       setDemoState(prev => ({
         ...prev,
         adaptiveLabel: correction,
-        adaptiveConfidence: 95,
+        adaptiveConfidence: demoState.adaptiveConfidence, // Keep actual LLM confidence
         showCorrection: false,
         showLearningConfirmation: true,
         hasLearned: true,
@@ -199,7 +212,7 @@ export default function Home() {
         setDemoState(prev => ({
           ...prev,
           learningProgress: 100,
-          adaptiveConfidence: 98,
+          adaptiveConfidence: prev.adaptiveConfidence, // Keep actual LLM confidence
           currentStep: '6 - Neural Pathways Optimized in Real-Time'
         }));
         
@@ -215,22 +228,8 @@ export default function Home() {
       }, 1800);
     } catch (error) {
       console.error('Failed to apply correction:', error);
-      // Continue with demo even if API fails
-      setDemoState(prev => ({
-        ...prev,
-        adaptiveLabel: correction,
-        adaptiveConfidence: 95,
-        showCorrection: false,
-        showLearningConfirmation: true,
-        hasLearned: true,
-        learningProgress: 100,
-        correctedImages: 1,
-        currentStep: '5 - Inference-Time Adaptation Activated (Offline Mode)'
-      }));
-      
-      setTimeout(() => {
-        proceedToNextImages();
-      }, 2000);
+      // If API fails, throw error instead of continuing with demo data
+      throw new Error(`Correction API Failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
     }
   }, [demoState.adaptiveLabel]);
 
@@ -280,7 +279,8 @@ export default function Home() {
           }));
         } catch (error) {
           console.error('Classification failed for image', index, error);
-          // Continue with next image if API fails
+          // If LLM fails, throw error instead of continuing
+          throw new Error(`LLM Classification Failed for image ${index}: ${error instanceof Error ? error.message : 'Unknown error'}`);
         }
 
         setTimeout(() => {

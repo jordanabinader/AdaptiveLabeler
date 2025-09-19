@@ -76,9 +76,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const result = JSON.parse(visionResponse.choices[0].message.content || '{}');
       
+      // Validate that LLM returned required fields - no fallbacks allowed
+      if (!result.label || typeof result.confidence !== 'number') {
+        throw new Error(`Invalid LLM response: missing label or confidence. Got: ${JSON.stringify(result)}`);
+      }
+      
       res.json({
-        label: result.label || 'Unknown',
-        confidence: Math.round(result.confidence || 50)
+        label: result.label,
+        confidence: Math.round(result.confidence)
       });
       
     } catch (error) {
@@ -96,11 +101,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: 'Both original and corrected labels are required' });
       }
 
+      // Validate confidence is provided - no fallbacks allowed
+      if (typeof confidence !== 'number') {
+        throw new Error('Confidence value is required and must be a number');
+      }
+      
       // Store the correction in context
       classificationContext.corrections.push({
         originalLabel,
         correctedLabel,
-        confidence: confidence || 95
+        confidence
       });
 
       console.log(`Learning applied: "${originalLabel}" → "${correctedLabel}"`);
