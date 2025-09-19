@@ -46,8 +46,8 @@ export default function Home() {
     isRunning: false,
     hasLearned: false,
     currentStep: 'Ready for Enterprise Demo',
-    standardLabel: 'Motorcycle',
-    adaptiveLabel: 'Motorcycle',
+    standardLabel: '',
+    adaptiveLabel: '',
     standardResult: null,
     adaptiveResult: null,
     standardConfidence: 73,
@@ -139,15 +139,11 @@ export default function Home() {
           }, 1200);
         } catch (error) {
           console.error('Initial classification failed:', error);
-          // Fallback to show correction interface anyway
+          // Show correction interface anyway if API fails
           setDemoState(prev => ({
             ...prev,
-            standardLabel: 'Classification Error',
-            adaptiveLabel: 'Classification Error',
-            standardConfidence: 0,
-            adaptiveConfidence: 0,
             showCorrection: true,
-            currentStep: '4 - Expert Correction Interface Active (Fallback Mode)'
+            currentStep: '4 - Expert Correction Interface Active'
           }));
         }
       }, 800);
@@ -160,8 +156,8 @@ export default function Home() {
       isRunning: false,
       hasLearned: false,
       currentStep: 'Ready for Enterprise Demo',
-      standardLabel: 'Motorcycle',
-      adaptiveLabel: 'Motorcycle',
+      standardLabel: '',
+      adaptiveLabel: '',
       standardResult: null,
       adaptiveResult: null,
       standardConfidence: 73,
@@ -284,18 +280,7 @@ export default function Home() {
           }));
         } catch (error) {
           console.error('Classification failed for image', index, error);
-          // Fallback to mock data if API fails
-          const standardConf = Math.max(45, 87 - (index * 12));
-          setDemoState(curr => ({
-            ...curr,
-            standardLabel: 'Motorcycle',
-            standardResult: 'incorrect',
-            standardConfidence: standardConf,
-            adaptiveLabel: curr.hasLearned ? 'Electric Scooter' : 'Motorcycle',
-            adaptiveResult: curr.hasLearned ? 'correct' : 'incorrect',
-            adaptiveConfidence: curr.hasLearned ? Math.min(99, 96 + (index * 1)) : standardConf,
-            totalProcessingTime: curr.totalProcessingTime + 0.03
-          }));
+          // Continue with next image if API fails
         }
 
         setTimeout(() => {
